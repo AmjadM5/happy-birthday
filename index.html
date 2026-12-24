@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>عيد ميلاد سعيد يا روح جيجي ♥️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy: #7d2b3f;
+      --rose-deep: #b83b64;
+      --rose-soft: #f5b6c8;
+      --rose-pastel: #fde2e8;
+      --cream: #fff6f3;
+      --gold: #d9a441;
+      --gold-light: #f6d57a;
+      --text-main: #4a1c27;
+      --text-muted: #8a5663;
+      --card-bg: rgba(255, 251, 249, 0.92);
+      --border-soft: rgba(184, 59, 100, 0.18);
+      --shadow-card: 0 14px 38px rgba(125, 43, 63, 0.11);
+      --font-hand: 'Aref Ruqaa', 'Amiri', serif;
+      --font-letter: 'Amiri', serif;
+      --font-sans: 'Tajawal', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: radial-gradient(circle at 20% 10%, #ffe6ed 0%, #fdf1ee 42%, #f8d9e2 100%);
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100svh;
+      padding: max(12px, env(safe-area-inset-top)) 12px max(16px, env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .cloud {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .cloud.c1 { width: 280px; height: 150px; bottom: -40px; right: -60px; }
+    .cloud.c2 { width: 260px; height: 140px; bottom: -30px; left: -50px; }
+    .cloud.c3 { width: 200px; height: 100px; top: 8%; left: -40px; opacity: 0.45; }
+
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      min-height: min(780px, calc(100svh - 28px));
+      background: linear-gradient(180deg, rgba(255, 245, 247, 0.92) 0%, rgba(255, 232, 238, 0.94) 68%, rgba(255, 214, 226, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      box-shadow: 0 24px 60px rgba(125, 43, 63, 0.16);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-controls {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .icon-btn {
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--burgundy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(125, 43, 63, 0.1);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.92);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 62px 22px 28px;
+      flex: 1;
+      width: 100%;
+      position: relative;
+      animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border-soft);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(125, 43, 63, 0.06);
+    }
+
+    .headline-hand {
+      font-family: var(--font-hand);
+      font-size: 2rem;
+      color: var(--rose-deep);
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .subtext {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .btn-primary {
+      margin-top: 22px;
+      background: linear-gradient(135deg, var(--rose-deep) 0%, var(--burgundy) 100%);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(125, 43, 63, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 28px rgba(125, 43, 63, 0.36);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.95);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--burgundy);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(125, 43, 63, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-soft:active {
+      transform: scale(0.95);
+    }
+
+    /* ================= ١. شاشة القفل ================= */
+    .lock-art {
+      width: 148px;
+      height: 148px;
+      margin: 4px auto 8px;
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .pin-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 0 8px;
+      direction: ltr;
+    }
+
+    .pin-box {
+      width: 54px;
+      height: 58px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid rgba(184, 59, 100, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-letter);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      box-shadow: inset 0 2px 6px rgba(125, 43, 63, 0.06);
+      transition: all 0.2s ease;
+    }
+
+    .pin-box.filled {
+      background: linear-gradient(135deg, #d84b7a, var(--burgundy));
+      color: #fff;
+      border-color: var(--burgundy);
+      transform: scale(1.05);
+    }
+
+    .pin-boxes.shake {
+      animation: shake 0.42s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .pin-error {
+      min-height: 24px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 66px);
+      gap: 12px;
+      justify-content: center;
+      direction: ltr;
+      margin-top: 6px;
+    }
+
+    .key-btn {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(184, 59, 100, 0.16);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--burgundy);
+      font-family: var(--font-letter);
+      font-size: 1.55rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(125, 43, 63, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .key-btn:active {
+      transform: scale(0.9);
+      background: var(--rose-pastel);
+    }
+
+    .key-btn.ghost {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* ================= ٢. شاشة العدّ التنازلي ================= */
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 10px;
+      direction: ltr;
+    }
+
+    .time-unit {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 12px 14px;
+      min-width: 78px;
+      box-shadow: 0 8px 20px rgba(125, 43, 63, 0.08);
+    }
+
+    .time-val {
+      font-family: var(--font-letter);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .time-lbl {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ================= ٣. شاشة عيد ميلاد سعيد والحماس ================= */
+    .bears-svg {
+      width: 265px;
+      max-width: 100%;
+      height: auto;
+      margin: 8px auto 12px;
+      filter: drop-shadow(0 12px 20px rgba(125, 43, 63, 0.12));
+    }
+
+    .excite-area {
+      position: relative;
+      width: 100%;
+      height: 130px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    #btnNo {
+      position: relative;
+      z-index: 5;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), left 0.22s ease, top 0.22s ease;
+    }
+
+    /* ================= ٤. شاشة البالونات ================= */
+    .balloon-badge {
+      position: absolute;
+      top: 62px;
+      left: 18px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .balloons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 310px;
+      margin: 22px auto 12px;
+    }
+
+    .balloon-slot {
+      height: 145px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .balloon-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: floatGentle 3s ease-in-out infinite;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .balloon-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .balloon-btn.popped {
+      transform: scale(1.35);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .balloon-word {
+      position: absolute;
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      color: var(--burgundy);
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .balloon-word.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .full-balloon-sentence {
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      color: var(--rose-deep);
+      min-height: 44px;
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.45s ease;
+    }
+
+    .full-balloon-sentence.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= ٥. شاشة الشمعة ================= */
+    .candle-stage {
+      transition: background 0.8s ease;
+    }
+
+    .candle-stage.dimmed {
+      background: linear-gradient(180deg, #5e3844 0%, #3d212b 100%);
+      color: #fff;
+    }
+
+    .candle-stage.dimmed .headline-hand,
+    .candle-stage.dimmed .subtext {
+      color: #ffeaf0;
+    }
+
+    .cake-wrap {
+      margin: 18px auto 12px;
+      cursor: pointer;
+    }
+
+    .flame {
+      transform-origin: 100px 68px;
+      animation: flicker 0.5s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.out {
+      opacity: 0;
+      transform: scale(0.2);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); }
+      100% { transform: scale(1.08, 0.95) rotate(2deg); }
+    }
+
+    .smoke {
+      opacity: 0;
+      transform: translateY(0);
+    }
+
+    .smoke.puff {
+      animation: smokeRise 1.6s ease-out forwards;
+    }
+
+    @keyframes smokeRise {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-42px) scale(1.7); }
+    }
+
+    /* ================= ٦. باقة الورود + ٢٠ قصاصة ================= */
+    .bouquet-svg {
+      width: 195px;
+      height: auto;
+      margin: 4px auto 10px;
+      filter: drop-shadow(0 10px 18px rgba(125, 43, 63, 0.14));
+    }
+
+    .note-deck {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      margin-top: 6px;
+      touch-action: pan-y;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+    }
+
+    .note-cat {
+      background: var(--rose-pastel);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(184, 59, 100, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--rose-deep), var(--burgundy));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .note-body {
+      font-family: var(--font-letter);
+      font-size: 1.24rem;
+      line-height: 1.78;
+      color: var(--text-main);
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 4px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .note-body.switching {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .note-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* ================= ٧. الظرف ورسالة منتصف الليل ================= */
+    .envelope-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin: 18px auto 8px;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .envelope-flap {
+      transform-origin: 120px 35px;
+      transition: transform 0.65s ease;
+    }
+
+    .envelope-btn.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .letter-paper {
+      display: none;
+      width: 100%;
+      background: #fffdf9;
+      border: 1.5px solid rgba(217, 164, 65, 0.42);
+      border-radius: 24px;
+      padding: 22px 18px 18px;
+      text-align: right;
+      box-shadow: var(--shadow-card);
+      margin-top: 8px;
+      position: relative;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 33px,
+        rgba(125, 43, 63, 0.05) 34px
+      );
+    }
+
+    .letter-paper.show {
+      display: block;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .letter-typewriter {
+      font-family: var(--font-letter);
+      font-size: 1.15rem;
+      line-height: 1.95;
+      color: var(--text-main);
+      white-space: pre-line;
+      min-height: 220px;
+    }
+
+    .letter-cats {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--rose-deep);
+      vertical-align: middle;
+      margin-right: 2px;
+      animation: blink 0.85s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .letter-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= ٨. الهدية + التذكرة ================= */
+    .gift-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin: 14px auto;
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-btn.bounce {
+      transform: scale(1.14) rotate(-4deg);
+    }
+
+    .tap-pill {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .final-reveal {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .final-reveal.show {
+      display: flex;
+    }
+
+    .final-card {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ticket-card {
+      width: 100%;
+      background: #fffaf5;
+      border: 2px dashed rgba(125, 43, 63, 0.35);
+      border-radius: 20px;
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(125, 43, 63, 0.08);
+    }
+
+    .ticket-card::before,
+    .ticket-card::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #fde2e8;
+      border: 2px dashed rgba(125, 43, 63, 0.35);
+      transform: translateY(-50%);
+    }
+
+    .ticket-card::before { right: -13px; }
+    .ticket-card::after { left: -13px; }
+
+    .ticket-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 4px;
+    }
+
+    .ticket-title {
+      font-family: var(--font-hand);
+      font-size: 1.7rem;
+      color: var(--burgundy);
+      margin-bottom: 6px;
+    }
+
+    .signature {
+      font-family: var(--font-hand);
+      font-size: 1.85rem;
+      color: var(--burgundy);
+      margin-top: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <div class="top-controls">
+      <button type="button" class="icon-btn" id="restartBtn" title="العودة للبداية" aria-label="العودة للبداية">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="1 4 1 10 7 10"></polyline>
+          <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+        </svg>
+      </button>
+      <button type="button" class="icon-btn" id="soundToggleBtn" title="تشغيل/كتم الصوت" aria-label="تشغيل أو كتم الصوت">
+        <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="soundIconOff" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- ١. شاشة القفل -->
+    <section class="screen active" id="screen1">
+      <span class="badge">عشرين سنة على أجمل صدفة بحياتي</span>
+
+      <svg class="lock-art" viewBox="0 0 160 160" aria-hidden="true">
+        <defs>
+          <linearGradient id="lockGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff8fb1" />
+            <stop offset="100%" stop-color="#d83d71" />
+          </linearGradient>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe599" />
+            <stop offset="100%" stop-color="#d9a441" />
+          </linearGradient>
+        </defs>
+        <path d="M52 72 V48 C52 28 108 28 108 48 V72" fill="none" stroke="url(#goldGrad)" stroke-width="11" stroke-linecap="round" />
+        <path d="M80 132 C80 132 32 104 32 72 C32 54 46 44 61 44 C70 44 76 49 80 56 C84 49 90 44 99 44 C114 44 128 54 128 72 C128 104 80 132 80 132 Z" fill="url(#lockGrad)" stroke="#fff" stroke-width="3" />
+        <circle cx="80" cy="82" r="9" fill="#5e1b30" />
+        <path d="M76 86 L84 86 L87 104 L73 104 Z" fill="#5e1b30" />
+        <g transform="rotate(-24 118 92)">
+          <rect x="86" y="88" width="44" height="7" rx="3.5" fill="url(#goldGrad)" />
+          <circle cx="134" cy="91.5" r="12" fill="none" stroke="url(#goldGrad)" stroke-width="6" />
+        </g>
+      </svg>
+
+      <h1 class="headline-hand" style="font-size:1.75rem;">أدخل رمز المرور</h1>
+      <p class="subtext">شيء مميز ينتظرك</p>
+
+      <div class="pin-boxes" id="pinBoxes" aria-label="رمز المرور">
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+        <div class="pin-box"></div>
+      </div>
+
+      <div class="pin-error" id="pinError" aria-live="polite"></div>
+
+      <div class="keypad" id="keypad">
+        <button type="button" class="key-btn" data-key="1">١</button>
+        <button type="button" class="key-btn" data-key="2">٢</button>
+        <button type="button" class="key-btn" data-key="3">٣</button>
+        <button type="button" class="key-btn" data-key="4">٤</button>
+        <button type="button" class="key-btn" data-key="5">٥</button>
+        <button type="button" class="key-btn" data-key="6">٦</button>
+        <button type="button" class="key-btn" data-key="7">٧</button>
+        <button type="button" class="key-btn" data-key="8">٨</button>
+        <button type="button" class="key-btn" data-key="9">٩</button>
+        <button type="button" class="key-btn ghost" tabindex="-1"></button>
+        <button type="button" class="key-btn" data-key="0">٠</button>
+        <button type="button" class="key-btn" id="backspaceBtn" aria-label="حذف">×</button>
+      </div>
+    </section>
+
+    <!-- ٢. شاشة العدّ التنازلي -->
+    <section class="screen" id="screen2">
+      <p class="subtext" style="font-size:1.05rem; margin-bottom:4px;">جيجي خبّالكِ شي بياخد العقل يا</p>
+      <h2 class="headline-hand" style="font-size:2.4rem;">غزولتي ♥️</h2>
+
+      <p class="subtext" style="margin-top:24px; font-weight:700; color:var(--burgundy);">الوقت اللي بقي لتبلّش سنتكِ الـ ٢٠</p>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="time-unit">
+          <div class="time-val" id="cdHours">٠٠</div>
+          <div class="time-lbl">ساعة</div>
+        </div>
+        <div class="time-unit">
+          <div class="time-val" id="cdMins">٠٠</div>
+          <div class="time-lbl">دقيقة</div>
+        </div>
+        <div class="time-unit">
+          <div class="time-val" id="cdSecs">٠٠</div>
+          <div class="time-lbl">ثانية</div>
+        </div>
+      </div>
+
+      <p id="countdownDone" style="display:none; font-family:var(--font-hand); font-size:1.7rem; color:var(--rose-deep); margin:16px 0;">
+        بلّشت سنتكِ الحلوة هلأ ♥️
+      </p>
+
+      <button type="button" class="btn-primary" id="toScreen3Btn">ما فيني استنّى، افتحي المفاجأة هلأ ✨</button>
+    </section>
+
+    <!-- ٣. شاشة عيد ميلاد سعيد والحماس -->
+    <section class="screen" id="screen3">
+      <h2 class="headline-hand" style="font-size:2.15rem;">عيد ميلاد سعيد يا روح جيجي ♥️</h2>
+
+      <svg class="bears-svg" viewBox="0 0 280 205" aria-hidden="true">
+        <path d="M18 32 Q140 60 262 32" fill="none" stroke="#d9a441" stroke-width="2" />
+        <polygon points="44,37 60,41 51,57" fill="#ff9bb9" />
+        <polygon points="94,45 111,47 102,63" fill="#ffe08a" />
+        <polygon points="145,48 162,48 153,64" fill="#a8e6cf" />
+        <polygon points="196,44 213,41 204,58" fill="#c7b8ea" />
+        <path d="M140 50 C140 50 132 45 132 40 C132 37 135 36 137 36 C138.5 36 139.5 37 140 38 C140.5 37 141.5 36 143 36 C145 36 148 37 148 40 C148 45 140 50 140 50 Z" fill="#e63956" />
+
+        <circle cx="34" cy="96" r="7" fill="#a8d8ea" stroke="#fff" stroke-width="1.5" />
+        <circle cx="246" cy="92" r="7" fill="#ffe08a" stroke="#fff" stroke-width="1.5" />
+        <circle cx="242" cy="148" r="7" fill="#a8e6cf" stroke="#fff" stroke-width="1.5" />
+
+        <g transform="translate(36,72)">
+          <circle cx="18" cy="20" r="12" fill="#c89f82" />
+          <circle cx="62" cy="20" r="12" fill="#c89f82" />
+          <ellipse cx="40" cy="48" rx="32" ry="26" fill="#d9b296" />
+          <ellipse cx="40" cy="82" rx="30" ry="25" fill="#d9b296" />
+          <circle cx="29" cy="46" r="3.2" fill="#4a1c27" />
+          <circle cx="51" cy="46" r="3.2" fill="#4a1c27" />
+          <ellipse cx="22" cy="54" rx="5.5" ry="3.2" fill="#f497b0" opacity="0.72" />
+          <ellipse cx="58" cy="54" rx="5.5" ry="3.2" fill="#f497b0" opacity="0.72" />
+          <ellipse cx="40" cy="55" rx="9" ry="7" fill="#fff5ee" />
+          <circle cx="40" cy="53" r="2.6" fill="#4a1c27" />
+          <polygon points="25,18 40,-6 55,18" fill="#ff8fb1" />
+          <circle cx="40" cy="-8" r="4.2" fill="#ffe08a" />
+        </g>
+
+        <g transform="translate(160,72)">
+          <circle cx="18" cy="20" r="12" fill="#5e4950" />
+          <circle cx="62" cy="20" r="12" fill="#5e4950" />
+          <ellipse cx="40" cy="48" rx="32" ry="26" fill="#ffffff" stroke="#e8cdd5" stroke-width="2" />
+          <ellipse cx="40" cy="82" rx="30" ry="25" fill="#ffffff" stroke="#e8cdd5" stroke-width="2" />
+          <path d="M25 46 Q29 41 33 46" fill="none" stroke="#4a1c27" stroke-width="2.6" stroke-linecap="round" />
+          <path d="M47 46 Q51 41 55 46" fill="none" stroke="#4a1c27" stroke-width="2.6" stroke-linecap="round" />
+          <ellipse cx="22" cy="54" rx="5.5" ry="3.2" fill="#f497b0" opacity="0.72" />
+          <ellipse cx="58" cy="54" rx="5.5" ry="3.2" fill="#f497b0" opacity="0.72" />
+          <circle cx="40" cy="54" r="2.6" fill="#4a1c27" />
+          <polygon points="25,18 40,-6 55,18" fill="#a8e6cf" />
+          <circle cx="40" cy="-8" r="4.2" fill="#ff8fb1" />
+        </g>
+
+        <g transform="translate(94,116)">
+          <ellipse cx="46" cy="70" rx="48" ry="9" fill="#e6c8cf" />
+          <rect x="10" y="42" width="72" height="28" rx="9" fill="#fff6eb" stroke="#e8cdd5" stroke-width="1.6" />
+          <path d="M10 49 Q24 58 38 49 Q52 58 66 49 Q74 55 82 49 L82 42 Q82 35 72 35 L20 35 Q10 35 10 42 Z" fill="#ff9bb9" />
+          <rect x="43" y="13" width="6" height="21" rx="3" fill="#ffe08a" />
+          <path d="M46 2 C52 9 52 14 46 16 C40 14 40 9 46 2 Z" fill="#ff7b29" />
+          <text x="46" y="55" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.2" font-weight="800" fill="#7d2b3f">HAPPY</text>
+          <text x="46" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-size="7.6" font-weight="800" fill="#7d2b3f">BIRTHDAY</text>
+        </g>
+      </svg>
+
+      <p class="subtext" style="font-size:1.05rem; font-weight:700; color:var(--burgundy);">هل أنتِ متحمسة لما هو قادم؟</p>
+
+      <div class="excite-area" id="exciteArea">
+        <button type="button" class="btn-primary" id="btnYes" style="margin-top:0; min-width:110px;">نعم</button>
+        <button type="button" class="btn-soft" id="btnNo" style="min-width:96px;">لا</button>
+      </div>
+    </section>
+
+    <!-- ٤. شاشة فرقّع البالونات الأربعة -->
+    <section class="screen" id="screen4">
+      <div class="balloon-badge" id="balloonBadge">٠/٤ فرقعت</div>
+      <h2 class="headline-hand">فرقّعي البالونات الأربعة</h2>
+      <p class="subtext">اضغطي على كل بالون وشوفي شو مخبيلكِ</p>
+
+      <div class="balloons-grid" id="balloonsGrid">
+        <div class="balloon-slot">
+          <button type="button" class="balloon-btn" data-index="0" aria-label="البالون الأول">
+            <svg width="78" height="122" viewBox="0 0 80 130">
+              <ellipse cx="40" cy="48" rx="34" ry="42" fill="#ff9bb9" />
+              <ellipse cx="28" cy="30" rx="8" ry="15" fill="#fff" opacity="0.45" transform="rotate(-18 28 30)" />
+              <polygon points="36,90 44,90 40,98" fill="#ff7aa2" />
+              <path d="M40 98 Q32 112 40 128" fill="none" stroke="#c86b85" stroke-width="1.8" />
+            </svg>
+          </button>
+          <span class="balloon-word" data-word="0">أنتِ</span>
+        </div>
+        <div class="balloon-slot">
+          <button type="button" class="balloon-btn" data-index="1" style="animation-delay:0.4s;" aria-label="البالون الثاني">
+            <svg width="78" height="122" viewBox="0 0 80 130">
+              <ellipse cx="40" cy="48" rx="34" ry="42" fill="#c7b8ea" />
+              <ellipse cx="28" cy="30" rx="8" ry="15" fill="#fff" opacity="0.45" transform="rotate(-18 28 30)" />
+              <polygon points="36,90 44,90 40,98" fill="#a894d8" />
+              <path d="M40 98 Q48 112 40 128" fill="none" stroke="#8a74bc" stroke-width="1.8" />
+            </svg>
+          </button>
+          <span class="balloon-word" data-word="1">أجمل صدفة</span>
+        </div>
+        <div class="balloon-slot">
+          <button type="button" class="balloon-btn" data-index="2" style="animation-delay:0.8s;" aria-label="البالون الثالث">
+            <svg width="78" height="122" viewBox="0 0 80 130">
+              <ellipse cx="40" cy="48" rx="34" ry="42" fill="#a8e6cf" />
+              <ellipse cx="28" cy="30" rx="8" ry="15" fill="#fff" opacity="0.45" transform="rotate(-18 28 30)" />
+              <polygon points="36,90 44,90 40,98" fill="#7fd6b5" />
+              <path d="M40 98 Q32 112 40 128" fill="none" stroke="#5da88c" stroke-width="1.8" />
+            </svg>
+          </button>
+          <span class="balloon-word" data-word="2">وأحنّ قلب</span>
+        </div>
+        <div class="balloon-slot">
+          <button type="button" class="balloon-btn" data-index="3" style="animation-delay:1.1s;" aria-label="البالون الرابع">
+            <svg width="78" height="122" viewBox="0 0 80 130">
+              <ellipse cx="40" cy="48" rx="34" ry="42" fill="#f7b2ad" />
+              <ellipse cx="28" cy="30" rx="8" ry="15" fill="#fff" opacity="0.45" transform="rotate(-18 28 30)" />
+              <polygon points="36,90 44,90 40,98" fill="#e68f89" />
+              <path d="M40 98 Q48 112 40 128" fill="none" stroke="#c46c67" stroke-width="1.8" />
+            </svg>
+          </button>
+          <span class="balloon-word" data-word="3">بعمري كلّه ♥️</span>
+        </div>
+      </div>
+
+      <p class="full-balloon-sentence" id="fullBalloonSentence">أنتِ أجمل صدفة وأحنّ قلب بعمري كلّه ♥️</p>
+      <button type="button" class="btn-primary" id="toScreen5Btn" style="display:none;">كمّلي</button>
+    </section>
+
+    <!-- ٥. شاشة إطفاء الشمعة -->
+    <section class="screen candle-stage" id="screen5">
+      <h2 class="headline-hand">أطفئي الشمعة</h2>
+
+      <div class="cake-wrap" id="cakeWrap" role="button" tabindex="0" aria-label="اضغطي لإطفاء الشمعة">
+        <svg width="200" height="190" viewBox="0 0 200 190">
+          <g class="smoke" id="smokeGroup">
+            <circle cx="100" cy="54" r="7" fill="#e6e6e6" />
+            <circle cx="106" cy="42" r="5" fill="#efefef" />
+            <circle cx="96" cy="32" r="4" fill="#f5f5f5" />
+          </g>
+          <g class="flame" id="candleFlame">
+            <path d="M100 32 C112 48 112 64 100 66 C88 64 88 48 100 32 Z" fill="#ff9f1c" />
+            <path d="M100 42 C106 50 106 60 100 62 C94 60 94 50 100 42 Z" fill="#fff3b0" />
+          </g>
+          <rect x="93" y="66" width="14" height="42" rx="4" fill="#ff9bb9" stroke="#fff" stroke-width="1.5" />
+          <ellipse cx="100" cy="162" rx="82" ry="14" fill="#ebd2d9" />
+          <rect x="34" y="108" width="132" height="52" rx="18" fill="#5c3a31" />
+          <path d="M34 114 Q54 128 74 114 Q94 128 114 114 Q134 128 154 114 Q162 120 166 114 L166 108 Q166 96 150 96 L50 96 Q34 96 34 108 Z" fill="#fff8f0" />
+        </svg>
+      </div>
+
+      <p class="subtext" id="candlePrompt" style="font-weight:700;">اضغطي أو انفخي لإطفاء الشمعة 🕯️</p>
+      <p class="headline-hand" id="wishText" style="display:none; font-size:1.75rem; margin-top:10px;">أغمضي عينيكِ وتمنّي أمنية... ♥️</p>
+      <button type="button" class="btn-primary" id="toScreen6Btn" style="display:none;">التالي</button>
+    </section>
+
+    <!-- ٦. شاشة باقة ورودكِ + ٢٠ قصاصة -->
+    <section class="screen" id="screen6">
+      <h2 class="headline-hand" style="font-size:1.95rem;">باقة ورودكِ 🌹</h2>
+
+      <svg class="bouquet-svg" viewBox="0 0 220 155" aria-hidden="true">
+        <polygon points="110,145 48,46 172,46" fill="#f9d5df" stroke="#fff" stroke-width="2" />
+        <ellipse cx="64" cy="52" rx="18" ry="9" fill="#6ab08d" transform="rotate(-35 64 52)" />
+        <ellipse cx="156" cy="52" rx="18" ry="9" fill="#6ab08d" transform="rotate(35 156 52)" />
+        <circle cx="84" cy="48" r="20" fill="#d62849" />
+        <circle cx="110" cy="36" r="22" fill="#e63956" />
+        <circle cx="136" cy="48" r="20" fill="#c92242" />
+        <circle cx="96" cy="64" r="18" fill="#b81d3a" />
+        <circle cx="124" cy="64" r="18" fill="#e03150" />
+        <circle cx="110" cy="54" r="14" fill="#ff4d6d" />
+        <rect x="92" y="102" width="36" height="12" rx="6" fill="#b83b64" />
+        <path d="M100 112 L86 138 M120 112 L134 138" stroke="#b83b64" stroke-width="6" stroke-linecap="round" />
+      </svg>
+
+      <div class="note-deck" id="noteDeck" tabindex="0" aria-label="٢٠ قصاصة إلك">
+        <div class="note-meta">
+          <span class="note-cat" id="noteCat">ذكريات ومشاعر</span>
+          <span id="noteCounter" style="direction:ltr;">01 / 20</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="noteProgress"></div></div>
+        <div class="note-body" id="noteBody"></div>
+        <div class="note-controls">
+          <button type="button" class="btn-soft" id="prevNoteBtn" style="padding:7px 14px; font-size:0.82rem;">السابقة</button>
+          <button type="button" class="btn-primary" id="randomNoteBtn" style="margin-top:0; padding:8px 14px; font-size:0.82rem;">قصاصة عشوائية</button>
+          <button type="button" class="btn-soft" id="nextNoteBtn" style="padding:7px 14px; font-size:0.82rem;">التالية</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" id="toScreen7Btn" style="margin-top:16px;">التالي</button>
+    </section>
+
+    <!-- ٧. شاشة رسالة منتصف الليل -->
+    <section class="screen" id="screen7">
+      <span class="badge">رسالة منتصف الليل — ١٢:٠٠</span>
+      <h2 class="headline-hand" style="font-size:1.85rem;">رسالة من قلبي ❤️</h2>
+
+      <button type="button" class="envelope-btn" id="envelopeBtn" aria-label="اضغطي لفتح الرسالة">
+        <svg width="240" height="165" viewBox="0 0 240 165">
+          <rect x="10" y="35" width="220" height="120" rx="14" fill="#fffaf5" stroke="#d9a441" stroke-width="2.5" />
+          <path d="M10 35 L120 105 L230 35" fill="none" stroke="#f0d7a0" stroke-width="2" />
+          <g class="envelope-flap">
+            <polygon points="10,35 120,108 230,35" fill="#fde2e8" stroke="#d9a441" stroke-width="2.5" />
+          </g>
+          <circle cx="120" cy="100" r="18" fill="#b83b64" stroke="#fff" stroke-width="2" />
+          <path d="M120 108 C120 108 110 101 110 95 C110 91 113 89 116 89 C118 89 119 90 120 92 C121 90 122 89 124 89 C127 89 130 91 130 95 C130 101 120 108 120 108 Z" fill="#fff" />
+        </svg>
+        <div class="subtext" style="margin-top:6px; font-weight:700;">اضغطي لفتح الظرف</div>
+      </button>
+
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-typewriter" id="letterTypewriter"></div>
+        <div class="letter-cats" aria-hidden="true">
+          <svg width="78" height="44" viewBox="0 0 110 62">
+            <g transform="translate(8,10)">
+              <polygon points="8,14 4,2 16,10" fill="#e8b88a" />
+              <polygon points="34,14 38,2 26,10" fill="#e8b88a" />
+              <ellipse cx="21" cy="26" rx="18" ry="15" fill="#f3cfa8" />
+              <circle cx="15" cy="24" r="2.1" fill="#4a1c27" />
+              <circle cx="27" cy="24" r="2.1" fill="#4a1c27" />
+              <polygon points="21,27 18.5,30 23.5,30" fill="#d86c8a" />
+              <ellipse cx="21" cy="44" rx="15" ry="10" fill="#f3cfa8" />
+            </g>
+            <g transform="translate(56,12)">
+              <polygon points="8,14 4,2 16,10" fill="#b8b2be" />
+              <polygon points="34,14 38,2 26,10" fill="#b8b2be" />
+              <ellipse cx="21" cy="26" rx="18" ry="15" fill="#dcd7e2" />
+              <circle cx="15" cy="24" r="2.1" fill="#4a1c27" />
+              <circle cx="27" cy="24" r="2.1" fill="#4a1c27" />
+              <polygon points="21,27 18.5,30 23.5,30" fill="#d86c8a" />
+              <ellipse cx="21" cy="44" rx="15" ry="10" fill="#dcd7e2" />
+            </g>
+          </svg>
+        </div>
+        <div class="letter-actions">
+          <button type="button" class="btn-soft" id="replayLetterBtn" style="padding:7px 14px; font-size:0.82rem;">اقرئيها مرة تانية</button>
+          <button type="button" class="btn-primary" id="toScreen8Btn" style="margin-top:0; padding:9px 20px; font-size:0.9rem;">كمّلي للأخير</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ٨. شاشة شيء أخير + تذكرة المشوار المؤجلة -->
+    <section class="screen" id="screen8">
+      <div id="giftPhase">
+        <h2 class="headline-hand" style="font-size:2.1rem;">شيء أخير...</h2>
+        <p class="subtext" style="margin-bottom:10px;">اضغطي على الهدية</p>
+        <div class="tap-pill" id="giftTapPill">٠ / ٣ ضغطات</div>
+
+        <button type="button" class="gift-btn" id="giftBtn" aria-label="اضغطي لفتح الهدية">
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <rect x="28" y="64" width="104" height="76" rx="10" fill="#fde2e8" stroke="#b83b64" stroke-width="3" />
+            <rect x="20" y="44" width="120" height="24" rx="8" fill="#ffb8cc" stroke="#b83b64" stroke-width="3" />
+            <rect x="70" y="44" width="20" height="96" fill="#b83b64" />
+            <path d="M80 44 C56 14 34 32 56 44 Z" fill="#d84b7a" />
+            <path d="M80 44 C104 14 126 32 104 44 Z" fill="#d84b7a" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="final-reveal" id="finalReveal">
+        <div class="final-card">
+          <svg width="140" height="100" viewBox="0 0 160 110" style="margin-bottom:6px;" aria-hidden="true">
+            <circle cx="52" cy="58" r="28" fill="#d9b296" />
+            <circle cx="34" cy="34" r="10" fill="#c89f82" />
+            <circle cx="70" cy="34" r="10" fill="#c89f82" />
+            <circle cx="44" cy="56" r="2.8" fill="#4a1c27" />
+            <circle cx="60" cy="56" r="2.8" fill="#4a1c27" />
+            <circle cx="108" cy="58" r="28" fill="#fff" stroke="#e8cdd5" stroke-width="2" />
+            <circle cx="90" cy="34" r="10" fill="#5e4950" />
+            <circle cx="126" cy="34" r="10" fill="#5e4950" />
+            <circle cx="100" cy="56" r="2.8" fill="#4a1c27" />
+            <circle cx="116" cy="56" r="2.8" fill="#4a1c27" />
+            <path d="M80 28 C80 28 66 18 66 10 C66 4 71 2 75 2 C77 2 79 4 80 6 C81 4 83 2 85 2 C89 2 94 4 94 10 C94 18 80 28 80 28 Z" fill="#e63956" />
+          </svg>
+          <h3 class="headline-hand" style="font-size:1.75rem;">الكثير من الحب لكِ 💗</h3>
+          <p class="subtext" style="font-weight:700; color:var(--burgundy);">مرة أخرى، عيد ميلاد سعيد يا روح جيجي ♥️</p>
+        </div>
+
+        <div class="ticket-card">
+          <div class="ticket-tag">صالحة لأي يوم بتختاريه</div>
+          <h3 class="ticket-title">تذكرة المشوار المؤجلة</h3>
+          <p class="subtext" style="color:var(--text-main);">صالحة لمشوار من اختياركِ بالكامل — المكان، الوقت، والقهوة على ذوقك.</p>
+        </div>
+
+        <p class="signature">من جيجي لغزالة قلبي ♥️</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let melodyTimer = null;
+
+      function toArabicDigits(num, padZero = false) {
+        const str = padZero ? String(num).padStart(2, '0') : String(num);
+        const map = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+        return str.replace(/\d/g, d => map[d]);
+      }
+
+      function ensureAudio() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      }
+
+      function playTone(freq = 520, duration = 0.09, vol = 0.05) {
+        if (!soundEnabled) return;
+        try {
+          ensureAudio();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      const hbdNotes = [
+        [392, 0.32], [392, 0.18], [440, 0.5], [392, 0.5], [523.25, 0.5], [493.88, 0.85],
+        [392, 0.32], [392, 0.18], [440, 0.5], [392, 0.5], [587.33, 0.5], [523.25, 0.85],
+        [392, 0.32], [392, 0.18], [783.99, 0.5], [659.25, 0.5], [523.25, 0.5], [493.88, 0.5], [440, 0.85],
+        [698.46, 0.32], [698.46, 0.18], [659.25, 0.5], [523.25, 0.5], [587.33, 0.5], [523.25, 1.0]
+      ];
+      let hbdIndex = 0;
+
+      function startBirthdayMelody() {
+        if (!soundEnabled || reducedMotion || melodyTimer) return;
+        function playStep() {
+          if (!soundEnabled) {
+            stopBirthdayMelody();
+            return;
+          }
+          const [freq, dur] = hbdNotes[hbdIndex % hbdNotes.length];
+          playTone(freq, dur * 0.9, 0.032);
+          hbdIndex++;
+          melodyTimer = setTimeout(playStep, dur * 1000);
+        }
+        playStep();
+      }
+
+      function stopBirthdayMelody() {
+        clearTimeout(melodyTimer);
+        melodyTimer = null;
+      }
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIconOn = document.getElementById('soundIconOn');
+      const soundIconOff = document.getElementById('soundIconOff');
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+        soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+        if (soundEnabled) {
+          startBirthdayMelody();
+        } else {
+          stopBirthdayMelody();
+        }
+      });
+
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let confettiPieces = [];
+      let confettiAnim = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function launchConfetti(count = 65) {
+        if (reducedMotion) return;
+        const colors = ['#ff8fb1', '#b83b64', '#ffe08a', '#a8e6cf', '#c7b8ea', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          confettiPieces.push({
+            x: canvas.width * (0.2 + Math.random() * 0.6),
+            y: canvas.height * 0.35,
+            vx: (Math.random() - 0.5) * 9,
+            vy: -Math.random() * 8 - 3,
+            size: Math.random() * 7 + 5,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vr: (Math.random() - 0.5) * 10,
+            life: 110 + Math.random() * 40
+          });
+        }
+        if (!confettiAnim) updateConfetti();
+      }
+
+      function updateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiPieces = confettiPieces.filter(p => p.life > 0);
+        confettiPieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.rot += p.vr;
+          p.life -= 1;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        if (confettiPieces.length > 0) {
+          confettiAnim = requestAnimationFrame(updateConfetti);
+        } else {
+          confettiAnim = null;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        enteredPin = '';
+        renderPin();
+        showScreen('screen1');
+      });
+
+      // ١. شاشة القفل (2512)
+      let enteredPin = '';
+      const CORRECT_PIN = '2512';
+      const pinBoxesEl = document.getElementById('pinBoxes');
+      const pinBoxEls = pinBoxesEl.querySelectorAll('.pin-box');
+      const pinErrorEl = document.getElementById('pinError');
+
+      function renderPin() {
+        pinBoxEls.forEach((box, idx) => {
+          if (idx < enteredPin.length) {
+            box.textContent = toArabicDigits(enteredPin[idx]);
+            box.classList.add('filled');
+          } else {
+            box.textContent = '';
+            box.classList.remove('filled');
+          }
+        });
+      }
+
+      function handlePinDigit(d) {
+        if (enteredPin.length >= 4) return;
+        playTone(540 + Number(d) * 20, 0.06);
+        enteredPin += d;
+        pinErrorEl.textContent = '';
+        renderPin();
+
+        if (enteredPin.length === 4) {
+          if (enteredPin === CORRECT_PIN) {
+            playTone(760, 0.14);
+            launchConfetti(80);
+            startBirthdayMelody();
+            setTimeout(() => showScreen('screen2'), 380);
+          } else {
+            playTone(220, 0.18);
+            pinBoxesEl.classList.remove('shake');
+            void pinBoxesEl.offsetWidth;
+            pinBoxesEl.classList.add('shake');
+            pinErrorEl.textContent = 'جرّبي تاريخ عيد ميلادك يا بطتي ♥️';
+            setTimeout(() => {
+              enteredPin = '';
+              renderPin();
+            }, 650);
+          }
+        }
+      }
+
+      document.querySelectorAll('.key-btn[data-key]').forEach(btn => {
+        btn.addEventListener('click', () => handlePinDigit(btn.dataset.key));
+      });
+
+      document.getElementById('backspaceBtn').addEventListener('click', () => {
+        if (enteredPin.length > 0) {
+          playTone(320, 0.05);
+          enteredPin = enteredPin.slice(0, -1);
+          renderPin();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (!document.getElementById('screen1').classList.contains('active')) return;
+        if (/^[0-9]$/.test(e.key)) handlePinDigit(e.key);
+        if (e.key === 'Backspace') {
+          enteredPin = enteredPin.slice(0, -1);
+          renderPin();
+        }
+      });
+
+      // ٢. العدّ التنازلي
+      const birthdayTarget = new Date('2026-12-25T00:00:00+03:00').getTime();
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+      const countdownGrid = document.getElementById('countdownGrid');
+      const countdownDone = document.getElementById('countdownDone');
+
+      function tickCountdown() {
+        const diff = birthdayTarget - Date.now();
+        if (diff <= 0) {
+          countdownGrid.style.display = 'none';
+          countdownDone.style.display = 'block';
+          return;
+        }
+        const totalSec = Math.floor(diff / 1000);
+        const hrs = Math.floor(totalSec / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+        cdHours.textContent = toArabicDigits(hrs, true);
+        cdMins.textContent = toArabicDigits(mins, true);
+        cdSecs.textContent = toArabicDigits(secs, true);
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      document.getElementById('toScreen3Btn').addEventListener('click', () => {
+        playTone(620, 0.09);
+        showScreen('screen3');
+      });
+
+      // ٣. زر «لا» الهارب
+      const btnNo = document.getElementById('btnNo');
+      const btnYes = document.getElementById('btnYes');
+
+      function dodgeNo(e) {
+        if (e) e.preventDefault();
+        playTone(300, 0.06);
+        const rx = (Math.random() - 0.5) * 180;
+        const ry = (Math.random() - 0.5) * 85;
+        const rot = (Math.random() - 0.5) * 28;
+        btnNo.style.transform = `translate(${rx}px, ${ry}px) rotate(${rot}deg)`;
+      }
+
+      btnNo.addEventListener('mouseenter', dodgeNo);
+      btnNo.addEventListener('touchstart', dodgeNo, { passive: false });
+      btnNo.addEventListener('click', dodgeNo);
+
+      btnYes.addEventListener('click', () => {
+        playTone(740, 0.12);
+        launchConfetti(60);
+        setTimeout(() => showScreen('screen4'), 350);
+      });
+
+      // ٤. البالونات الأربعة
+      let poppedCount = 0;
+      const balloonBadge = document.getElementById('balloonBadge');
+      const fullBalloonSentence = document.getElementById('fullBalloonSentence');
+      const toScreen5Btn = document.getElementById('toScreen5Btn');
+
+      document.querySelectorAll('.balloon-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.classList.contains('popped')) return;
+          btn.classList.add('popped');
+          playTone(660 + poppedCount * 70, 0.09);
+          launchConfetti(28);
+          const idx = btn.dataset.index;
+          const word = document.querySelector(`.balloon-word[data-word="${idx}"]`);
+          if (word) word.classList.add('show');
+          poppedCount++;
+          balloonBadge.textContent = `${toArabicDigits(poppedCount)}/٤ فرقعت`;
+
+          if (poppedCount === 4) {
+            setTimeout(() => {
+              launchConfetti(70);
+              fullBalloonSentence.classList.add('show');
+              toScreen5Btn.style.display = 'inline-block';
+            }, 350);
+          }
+        });
+      });
+
+      toScreen5Btn.addEventListener('click', () => showScreen('screen5'));
+
+      // ٥. إطفاء الشمعة
+      let candleOut = false;
+      const cakeWrap = document.getElementById('cakeWrap');
+      const candleFlame = document.getElementById('candleFlame');
+      const smokeGroup = document.getElementById('smokeGroup');
+      const screen5 = document.getElementById('screen5');
+      const candlePrompt = document.getElementById('candlePrompt');
+      const wishText = document.getElementById('wishText');
+      const toScreen6Btn = document.getElementById('toScreen6Btn');
+
+      function extinguishCandle() {
+        if (candleOut) return;
+        candleOut = true;
+        playTone(440, 0.14);
+        candleFlame.classList.add('out');
+        smokeGroup.classList.add('puff');
+        screen5.classList.add('dimmed');
+        candlePrompt.style.display = 'none';
+        wishText.style.display = 'block';
+        toScreen6Btn.style.display = 'inline-block';
+        launchConfetti(85);
+      }
+
+      cakeWrap.addEventListener('click', extinguishCandle);
+      cakeWrap.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') extinguishCandle();
+      });
+
+      toScreen6Btn.addEventListener('click', () => showScreen('screen6'));
+
+      // ٦. ٢٠ قصاصة إلكِ
+      const notes = [
+        { cat: 'ذكريات ومشاعر', text: '«١٥ كانون التاني ٢٠٢٦» — اليوم اللي غيّرلي كل شي، وما عاد في شي صدفة من بعده.' },
+        { cat: 'ذكريات ومشاعر', text: 'أول مرة حكينا فيها... كنت عم فكّر شو بدي قلك، وبالآخر كل الحكي صار سهل معك.' },
+        { cat: 'ذكريات ومشاعر', text: 'ضحكتك هي الصوت المفضّل عندي بهالعالم كلّه.' },
+        { cat: 'ذكريات ومشاعر', text: 'حتى وأنا تعبان أو مضغوط، مجرد ما أشوف اسمك على الشاشة برتاح.' },
+        { cat: 'ذكريات ومشاعر', text: 'يوم ٣١ آب ٢٠٢٦: أول مرة شفتك، وأول مشوار... لسا محفور بقلبي كأنه مبارح.' },
+        { cat: 'ذكريات ومشاعر', text: 'بحب فيكي تفاصيلك الصغيرة اللي يمكن أنتِ نفسك ما بتنتبهيلها.' },
+        { cat: 'ذكريات ومشاعر', text: 'معك، حتى السكوت بيصير حكي حلو.' },
+        { cat: 'ذكريات ومشاعر', text: 'كل ما طلّع عليكي، بحبّك من أول وجديد.' },
+        { cat: 'ذكريات ومشاعر', text: 'أنتِ أكتر حدا بستاهل يشوف حاله مبسوط ومرتاح.' },
+        { cat: 'ذكريات ومشاعر', text: 'شكراً لأنك صبورة معي، ولأنك بتفهميني من غير ما أحكي كتير.' },
+        { cat: 'ذكريات ومشاعر', text: 'وجودك بحياتي خلّاني أآمن إنّه «البيت» ممكن يكون شخص، مو بس مكان.' },
+        { cat: 'ذكريات ومشاعر', text: 'وعد بهالـ ٢٠: ضلّ سمعانك، ضلّ سندك، وضلّ حبّك أكتر كل يوم.' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ١: صوّريلي السما هلق وابعتيلي ياها، وقوليلي شو أكتر شي بنفسك اليوم.' },
+        { cat: 'مهمة لطيفة', text: ' مهمة رقم ٢: شغّلي أغنية بتحبّيها هلأ، غمّضي عيونك ثواني، وتخيّل إنّي قاعد حدك وبسمعها معك .' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ٣: خدي نفس عميق، ابتسمي، وتذكّري إنك أحلى بنت بالدنيا.' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ٤: ابعتيلي فويس من ١٠ ثواني قولي فيه شو أول أمنية خطرت ببالك اليوم.' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ٥: دلّلي حالك بأكتر شي حلو بتحبّيه اليوم، بلا أي حسابات — العشرين بدها ضحكة من القلب .' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ٦: اختاري أكلة أو قهوة على ذوقك للمشوار الجاي، وبس ابعتيلي اسمها.' },
+        { cat: 'مهمة لطيفة', text: 'مهمة رقم ٧: خدي سكرين شوت لأكتر قصاصة عجبتك من الـ ٢٠ وابعتيلي ياها.' },
+        { cat: 'مفاجأة المسا', text: 'القصاصة الأخيرة (تُفتح بالمسا): افتحي «تذكرة المشوار المؤجلة»... أنا جاهز بأي يوم بتقرريه. ♥️' }
+      ];
+
+      let noteIdx = 0;
+      const noteBody = document.getElementById('noteBody');
+      const noteCat = document.getElementById('noteCat');
+      const noteCounter = document.getElementById('noteCounter');
+      const noteProgress = document.getElementById('noteProgress');
+      const noteDeck = document.getElementById('noteDeck');
+
+      function showNote(idx, instant = false) {
+        noteIdx = (idx + notes.length) % notes.length;
+        const apply = () => {
+          noteBody.textContent = notes[noteIdx].text;
+          noteCat.textContent = notes[noteIdx].cat;
+          noteCounter.textContent = `${String(noteIdx + 1).padStart(2, '0')} / 20`;
+          noteProgress.style.width = `${((noteIdx + 1) / notes.length) * 100}%`;
+        };
+        if (instant || reducedMotion) {
+          apply();
+          return;
+        }
+        noteBody.classList.add('switching');
+        setTimeout(() => {
+          apply();
+          noteBody.classList.remove('switching');
+        }, 160);
+      }
+      showNote(0, true);
+
+      document.getElementById('prevNoteBtn').addEventListener('click', () => { playTone(480, 0.05); showNote(noteIdx - 1); });
+      document.getElementById('nextNoteBtn').addEventListener('click', () => { playTone(520, 0.05); showNote(noteIdx + 1); });
+      document.getElementById('randomNoteBtn').addEventListener('click', () => {
+        playTone(620, 0.07);
+        let next;
+        do { next = Math.floor(Math.random() * notes.length); } while (next === noteIdx);
+        showNote(next);
+      });
+
+      let touchStartX = 0;
+      noteDeck.addEventListener('pointerdown', (e) => { if (!e.target.closest('button')) touchStartX = e.clientX; });
+      noteDeck.addEventListener('pointerup', (e) => {
+        if (e.target.closest('button')) return;
+        const dx = e.clientX - touchStartX;
+        if (Math.abs(dx) > 36) showNote(dx > 0 ? noteIdx + 1 : noteIdx - 1);
+      });
+
+      document.getElementById('toScreen7Btn').addEventListener('click', () => showScreen('screen7'));
+
+      // ٧. الظرف ورسالة منتصف الليل
+      const midnightLetter = `كل عام وأنتِ بخير يا غزولتي، يا أحلى ٢٠ سنة بلشت بهاللحظة.
+ما بدي اكتبلك كلام مكرّر... بدي بس قلك إنّه من يوم ١٥ كانون التاني ٢٠٢٦، صارت أيامي إلها طعم تاني، وصار في إنسانة وحدة بس إذا حكت معي، بتهدّي كل ضجّة راسي.
+٢٠ سنة مرّوا وجابوكي لهالدنيا لتصيري الضحكة اللي بتنسّيني تعب اليوم، والدفا اللي بلاقيه حتى وأنا بعيد.
+إن شاء الله هالسنة الجديدة من عمرك تكون لطيفة عليكي قد لطف قلبك، وتحققيلها كل شي ببالك... وأنا ضل جنبك خطوة بخطوة.
+عيد ميلاد سعيد يا بطتي، وعقبال المية وإيدك بإيدي. ♥️`;
+
+      const envelopeBtn = document.getElementById('envelopeBtn');
+      const letterPaper = document.getElementById('letterPaper');
+      const letterTypewriter = document.getElementById('letterTypewriter');
+      let typeTimer = null;
+
+      function runTypewriter() {
+        clearTimeout(typeTimer);
+        if (reducedMotion) {
+          letterTypewriter.textContent = midnightLetter;
+          return;
+        }
+        letterTypewriter.innerHTML = '<span class="cursor"></span>';
+        const tokens = midnightLetter.split(/(\s+)/);
+        let i = 0;
+        function step() {
+          if (i >= tokens.length) {
+            const cur = letterTypewriter.querySelector('.cursor');
+            if (cur) cur.remove();
+            return;
+          }
+          const cur = letterTypewriter.querySelector('.cursor');
+          if (cur) cur.insertAdjacentText('beforebegin', tokens[i]);
+          const isPause = /[\n،.؟!]/.test(tokens[i]);
+          const delay = tokens[i].trim() === '' ? 20 : (isPause ? 190 : 90);
+          i++;
+          typeTimer = setTimeout(step, delay);
+        }
+        step();
+      }
+
+      envelopeBtn.addEventListener('click', () => {
+        playTone(680, 0.12);
+        envelopeBtn.classList.add('opened');
+        setTimeout(() => {
+          envelopeBtn.style.display = 'none';
+          letterPaper.classList.add('show');
+          runTypewriter();
+        }, 520);
+      });
+
+      document.getElementById('replayLetterBtn').addEventListener('click', runTypewriter);
+      document.getElementById('toScreen8Btn').addEventListener('click', () => showScreen('screen8'));
+
+      // ٨. الهدية (٣ ضغطات)
+      let giftTaps = 0;
+      const giftBtn = document.getElementById('giftBtn');
+      const giftTapPill = document.getElementById('giftTapPill');
+      const giftPhase = document.getElementById('giftPhase');
+      const finalReveal = document.getElementById('finalReveal');
+
+      giftBtn.addEventListener('click', () => {
+        if (giftTaps >= 3) return;
+        giftTaps++;
+        playTone(540 + giftTaps * 95, 0.09);
+        giftTapPill.textContent = `${toArabicDigits(giftTaps)} / ٣ ضغطات`;
+        giftBtn.classList.remove('bounce');
+        void giftBtn.offsetWidth;
+        giftBtn.classList.add('bounce');
+
+        if (giftTaps === 3) {
+          launchConfetti(120);
+          setTimeout(() => {
+            giftPhase.style.display = 'none';
+            finalReveal.classList.add('show');
+          }, 420);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
